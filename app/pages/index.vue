@@ -84,17 +84,53 @@
         {{ JSON.stringify(testData, null, 2) }}
       </pre>
     </UCard>
+
+    <UCard v-if="context" title="Application Context">
+      <template #header>
+        <h2 class="text-lg font-semibold">Application Context</h2>
+      </template>
+      <div class="space-y-3">
+        <div>
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Theme:</span>
+          <code class="ml-2 text-sm">{{ context.theme }}</code>
+        </div>
+        <div>
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Locale:</span>
+          <code class="ml-2 text-sm">{{ context.locale }}</code>
+        </div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          The extension automatically updates when the user changes theme or language in HaexHub.
+        </div>
+      </div>
+    </UCard>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { ApplicationContext } from '@haexhub/sdk';
+
 const status = ref("");
 const tables = ref<string[]>([]);
 const testData = ref<Array<Record<string, unknown>>>([]);
 const isError = ref(false);
+const context = ref<ApplicationContext | null>(null);
 
 // Initialize HaexHub once in setup (uses Nuxt plugin with manifest)
-const { client, getTableName } = useHaexHub();
+const { client, getTableName, state } = useHaexHub();
+
+// Watch for context changes and react to theme/locale changes
+watch(
+  () => state.value.context,
+  (newContext) => {
+    console.log('[haex-demo-nuxt] Context changed:', newContext);
+    context.value = newContext;
+
+    // Here you would typically update your app's theme and locale
+    // Example: document.documentElement.classList.toggle('dark', newContext?.theme === 'dark')
+    // Example: i18n.locale.value = newContext?.locale || 'en'
+  },
+  { immediate: true }
+);
 
 const createTable = async () => {
   try {

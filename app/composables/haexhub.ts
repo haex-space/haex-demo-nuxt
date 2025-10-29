@@ -6,6 +6,7 @@ export const useHaexHub = () => {
 
   return {
     client: haexhub.client,
+    state: haexhub.state,
     getTableName: haexhub.client.getTableName.bind(haexhub.client),
   }
 }

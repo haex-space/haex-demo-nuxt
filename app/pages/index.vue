@@ -88,14 +88,12 @@
 </template>
 
 <script setup lang="ts">
-import { useHaexHub } from "@haexhub/sdk/vue";
-
 const status = ref("");
 const tables = ref<string[]>([]);
 const testData = ref<Array<Record<string, unknown>>>([]);
 const isError = ref(false);
 
-// Initialize HaexHub once in setup
+// Initialize HaexHub once in setup (uses Nuxt plugin with manifest)
 const { client, getTableName } = useHaexHub();
 
 const createTable = async () => {

@@ -1,0 +1,21 @@
+{
+  "name": "haex-demo-nuxt",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "ext:dev": "haexhub dev",
+    "ext:build": "nuxt build && haexhub sign dist -k ./haextension/private.key"
+  },
+  "dependencies": {
+    "@haexhub/sdk": "^0.1.88",
+    "@nuxt/ui": "^4.1.0",
+    "nuxt": "^4.2.0",
+    "vue": "^3.5.22",
+    "vue-router": "^4.6.3"
+  }
+}

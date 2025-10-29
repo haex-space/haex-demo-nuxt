@@ -1,0 +1,17 @@
+{
+  "name": "haex-demo-nuxt",
+  "version": "0.1.0",
+  "author": "Your Name",
+  "description": "HaexHub SDK Demo for Nuxt",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "public_key": "41dec8c19da06368a5fc9c32c82cd4d8afd83b766bb9d97216a693b941705777",
+  "signature": "",
+  "permissions": {
+    "database": [],
+    "filesystem": [],
+    "http": [],
+    "shell": []
+  },
+  "homepage": null
+}

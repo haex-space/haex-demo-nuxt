@@ -9,7 +9,7 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "ext:dev": "haexhub dev",
-    "ext:build": "nuxt build && haexhub sign dist -k ./haextension/private.key"
+    "ext:build": "nuxt generate && haexhub sign .output/public -k ./haextension/private.key"
   },
   "dependencies": {
     "@haexhub/sdk": "^0.1.88",

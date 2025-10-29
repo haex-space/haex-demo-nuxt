@@ -1,75 +1,79 @@
-# Nuxt Minimal Starter
+# HaexHub SDK Demo (Nuxt)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+This is a demo application showcasing the HaexHub SDK integration with Nuxt 4.
+
+## Features
+
+- Database operations (CREATE TABLE, INSERT, SELECT)
+- Table name prefixing using `getTableName()`
+- High-level SDK API (`client.query()`, `client.execute()`)
+- Nuxt UI components for a polished interface
+- Vue 3 Composition API with `<script setup>`
 
 ## Setup
 
-Make sure to install dependencies:
+Install dependencies:
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+## Development
 
-Start the development server on `http://localhost:3000`:
+### Option 1: Test as HaexHub Extension (Recommended)
+
+This is the proper way to test the extension with full HaexHub integration:
+
+1. Start the dev server:
+   ```bash
+   pnpm ext:dev
+   ```
+
+2. Open HaexHub and load the dev extension:
+   - Click on "Extensions" or "Add Extension"
+   - Select "Load Dev Extension"
+   - Choose this project directory
+
+The extension will now run inside HaexHub with full access to the SDK APIs.
+
+### Option 2: Standalone Development
+
+For UI development without HaexHub:
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+**Note:** Database operations will not work in standalone mode as they require HaexHub's runtime environment.
 
-Build the application for production:
+## Build & Package
+
+Build and sign the extension for production:
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+pnpm ext:build
 ```
 
-Locally preview production build:
+This creates a signed `.haextension` file that can be installed in HaexHub.
 
-```bash
-# npm
-npm run preview
+## Project Structure
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+```
+haex-demo-nuxt/
+├── app/
+│   ├── pages/
+│   │   └── index.vue          # Main demo page
+│   └── app.vue                # Root component
+├── haextension/
+│   ├── manifest.json          # Extension metadata
+│   ├── public.key             # Public signing key
+│   ├── private.key            # Private signing key (not in git)
+│   └── icon.svg               # Extension icon
+├── haextension.config.json    # Extension dev configuration
+└── nuxt.config.ts             # Nuxt configuration
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Learn More
+
+- [HaexHub SDK Documentation](https://github.com/haexhub/sdk)
+- [Nuxt Documentation](https://nuxt.com/docs)

@@ -107,7 +107,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ApplicationContext } from '@haexhub/sdk';
+import type { ApplicationContext } from '@haex-space/sdk';
 
 const status = ref("");
 const tables = ref<string[]>([]);

@@ -2,11 +2,11 @@
 export const useHaexHub = () => {
   // Get SDK instance from Nuxt plugin
   const nuxtApp = useNuxtApp()
-  const haexhub = nuxtApp.$haexhub
+  const haex = nuxtApp.$haex
 
   return {
-    client: haexhub.client,
-    state: haexhub.state,
-    getTableName: haexhub.client.getTableName.bind(haexhub.client),
+    client: haex.client,
+    state: haex.state,
+    getTableName: haex.client.getTableName.bind(haex.client),
   }
 }

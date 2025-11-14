@@ -75,5 +75,5 @@ haex-demo-nuxt/
 
 ## Learn More
 
-- [HaexHub SDK Documentation](https://github.com/haexhub/sdk)
+- [HaexHub SDK Documentation](https://github.com/haex/sdk)
 - [Nuxt Documentation](https://nuxt.com/docs)

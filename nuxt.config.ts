@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false }, // Disabled because DevTools don't work in sandboxed iframes
   modules: [
     '@nuxt/ui',
-    '@haexhub/sdk/nuxt',
+    '@haex-space/sdk/nuxt',
   ],
   ssr: false,
   router: {
